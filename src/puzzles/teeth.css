@@ -1,0 +1,101 @@
+.teeth-panel {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.teeth-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 11%;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+  opacity: .43;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='125' height='125'%3E%3Cfilter id='clay'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.55' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23clay)'/%3E%3C/svg%3E");
+}
+
+.teeth-tray {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.teeth-tray text {
+  font: 900 17px "Trebuchet MS", "PingFang SC", "Microsoft YaHei", sans-serif;
+  paint-order: stroke;
+  stroke: #073a3d;
+  stroke-width: 2px;
+  stroke-linejoin: round;
+}
+
+.teeth-tray .teeth-caption { font-size: 18px; letter-spacing: 1px; }
+.teeth-tray .teeth-warning text { stroke: #aa3928; }
+
+.teeth-panel .teeth-hit {
+  all: unset;
+  position: absolute;
+  top: 49.7%;
+  width: 20.55%;
+  height: 36%;
+  border-radius: 18%;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.teeth-panel .teeth-hit:focus-visible { outline: 3px solid #ffffc1; }
+.teeth-panel .teeth-hit:active:not(:disabled) { background: #d8ffe424; }
+.teeth-panel .teeth-hit:disabled { cursor: wait; }
+
+.teeth-check, .teeth-warning,
+.teeth-pass .teeth-index, .teeth-jam .teeth-index, .teeth-slip .teeth-index { display: none; }
+.teeth-pass .teeth-check, .teeth-jam .teeth-warning, .teeth-slip .teeth-warning { display: inline; }
+.teeth-jam .teeth-frame, .teeth-slip .teeth-frame { stroke: #ff704d; }
+.teeth-testing .teeth-frame { stroke: #ffeb99; }
+.teeth-testing .teeth-mark { visibility: hidden; }
+
+.teeth-putty { transform-origin: 0 55px; }
+.teeth-putty[data-shape="dip"] { animation: teeth-dip 215ms ease-out; }
+.teeth-putty[data-shape="rise"] { animation: teeth-rise 230ms ease-out; }
+
+.teeth-testing .teeth-upper { --travel: 42px; animation: teeth-close 360ms ease-in-out; }
+.teeth-testing .teeth-lower { --travel: -42px; animation: teeth-close 360ms ease-in-out; }
+.teeth-jam .teeth-upper { --travel: 12px; }
+.teeth-jam .teeth-lower { --travel: -12px; }
+.teeth-jam.teeth-testing .teeth-lower { animation-name: teeth-collision; }
+.teeth-slip.teeth-testing .teeth-lower { animation-name: teeth-skate; }
+
+@keyframes teeth-dip {
+  0% { transform: scale(.98, 1.16); }
+  52% { transform: scale(1.04, .88); }
+  80% { transform: scale(.99, 1.03); }
+}
+@keyframes teeth-rise {
+  0% { transform: scale(1.03, .76); }
+  62% { transform: scale(.97, 1.055); }
+}
+@keyframes teeth-close {
+  0%, 100% { transform: translateY(0); }
+  35%, 66% { transform: translateY(var(--travel)); }
+}
+@keyframes teeth-collision {
+  0%, 100% { transform: translateY(0); }
+  34%, 64% { transform: translateY(-12px) scaleX(1.05); }
+  49% { transform: translateY(-6px); }
+}
+@keyframes teeth-skate {
+  0%, 100% { transform: translate(0, 0); }
+  34% { transform: translate(-4px, -42px); }
+  57% { transform: translate(5px, -42px); }
+  68% { transform: translate(0, -42px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teeth-panel .teeth-pair .teeth-upper, .teeth-panel .teeth-pair .teeth-lower,
+  .teeth-panel .teeth-pair .teeth-putty { animation: none; }
+}

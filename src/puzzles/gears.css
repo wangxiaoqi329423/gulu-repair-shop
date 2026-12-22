@@ -1,0 +1,75 @@
+.gear-case {
+  position: relative;
+  width: 100%;
+  isolation: isolate;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  color: #fff4ce;
+}
+
+.gear-case .gear-scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+}
+
+.gear-scene text {
+  font: 800 18px "PingFang SC", "Microsoft YaHei", sans-serif;
+  letter-spacing: .5px;
+  text-anchor: middle;
+  fill: #fff4ce;
+  stroke: #113d40;
+  stroke-width: 2.3px;
+  paint-order: stroke;
+}
+
+.gear-scene .gear-dir, .gear-scene .gear-tray-label {
+  font-size: 16px;
+}
+
+.gear-case::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 11%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='110' height='110'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.71' numOctaves='3' stitchTiles='stitch' type='fractalNoise'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: .41;
+  pointer-events: none;
+}
+
+.gear-case .gear-hit {
+  all: unset;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.gear-case .gear-handle { cursor: grab; }
+.gear-case .gear-handle:active { cursor: grabbing; }
+.gear-case .gear-hit:disabled { cursor: default; }
+.gear-case .gear-hit:focus-visible { outline: 3px solid #fffbc4; }
+.gear-case .gear-hit:active:not(:disabled) { background: #fff5bd26; }
+.gear-scene .gear-empty .gear-cast,
+.gear-scene .gear-seat,
+.gear-scene .gear-hidden,
+.gear-scene .gear-ghost,
+.gear-scene .gear-actual { display: none; }
+
+.gear-dragging .gear-ghost,
+.gear-scene .gear-empty .gear-seat,
+.gear-scene .gear-live .gear-actual { display: inline; }
+.gear-scene .gear-wrong .gear-actual circle { fill: #b64226; }
+.gear-scene .gear-target { opacity: 0; }
+.gear-scene .gear-lit { opacity: 1; }
+
+.gear-dragging [data-hub="upper"] .gear-cast,
+.gear-dragging [data-hub="lower"] .gear-cast,
+.gear-dragging [data-backing="upper"],
+.gear-dragging [data-backing="lower"],
+.gear-dragging .gear-spare { opacity: .35; }

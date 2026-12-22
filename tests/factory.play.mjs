@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+
+export async function playFactory({page,go,shot,touch,press,test,wrong}){
+  await shot('30-factory')
+  await go('repair')
+  await press('.factory-dial',0,1)
+  await wrong(/走带轴还差2格/)
+  await press('.factory-dial',1)
+  assert.deepEqual(await page.locator('.factory-readout b').allTextContents(),['2','5','2'])
+  await shot('31-wind')
+  await test(true);await go('next')
+
+  await go('repair')
+  await press('.factory-shift',0,0)
+  await wrong(/盒子还在第2格/)
+  await press('.factory-shift',1,1)
+  assert.match(await page.locator('.factory-status').innerText(),/盒子在第 1 格/)
+  await shot('32-belts')
+  await press('.factory-shift',1)
+  await test(true);await go('next')
+
+  await go('repair')
+  await press('.factory-spring',0,4)
+  await wrong(/右边翘高/)
+  await press('.factory-socket',0,1)
+  await press('.factory-spring',1,3)
+  assert.match(await page.locator('.factory-status').innerText(),/总力 6/)
+  await shot('33-springs')
+  await test(true);await go('next')
+
+  await go('repair')
+  await press('.factory-record',0,1,0,1)
+  await wrong(/第3拍.*盒子还在晃/)
+  assert.equal(await page.locator('.factory-stage').getAttribute('data-phase'),'roll')
+  await touch(page.locator('.factory-beat').nth(2))
+  await press('.factory-record',2,0,2,1)
+  assert.deepEqual(await page.locator('.factory-beat b').allTextContents(),['夹','走','停','夹','停','走'])
+  await shot('34-tape')
+  await test(true);await go('next')
+  await page.locator('#overlay.receipt').waitFor()
+}

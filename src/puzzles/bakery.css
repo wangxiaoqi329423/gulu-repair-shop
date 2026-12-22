@@ -1,0 +1,239 @@
+.bakery-panel{
+  --gold:#ffdc88;
+  --berry:#783429;
+  --cool:#14695f;
+  width:100%;
+  max-width:375px;
+  position:relative;
+  isolation:isolate;
+  margin:0 auto;
+  container-type:inline-size;
+  -webkit-user-select:none;
+  user-select:none;
+  font-weight:900;
+  color:#fff1bf;
+  padding:4% 4.5%;
+  border:3px solid #aa5022;
+  border-radius:30px;
+  background:
+    radial-gradient(ellipse at top,#c85d39 5%,#af431e 61%,#89351e 100%);
+  box-shadow:inset 0 2px 1px 2px #fff0ad,inset 0 0 0 6px #f7b553,inset 0 0 0 9px #a04f23,
+    inset 0 10px 6px #7a2d27,0 3px #703020,0 5px 7px #ad512e44;
+}
+.bakery-panel:after{
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  mix-blend-mode:overlay;opacity:.3;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='115' height='115'%3E%3Cfilter id='crumb'%3E%3CfeTurbulence baseFrequency='.48' type='fractalNoise' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23crumb)'/%3E%3C/svg%3E");
+}
+.bakery-panel .treat{display:block;pointer-events:none}
+.bakery-status{
+  font-size:14px;font-size:clamp(12px,4.9cqw,16px);color:#fff2ca;
+  text-shadow:0 2px 1px #762516;min-height:30px;display:grid;place-items:center;
+  line-height:1.35;padding:6px 0 4px;
+}
+.bakery-line{display:flex;align-items:stretch;justify-content:space-between;gap:2.6%}
+.bakery-panel>.bakery-line{padding-bottom:4px}
+.bakery-key{
+  position:relative;min-width:0;min-height:48px;flex:1;
+  border-radius:17px;color:var(--berry);border:2px solid #7f3315;
+  box-shadow:inset 0 3px 1px #fff5d0,inset 0 -4px 1px #f19f41,0 3px #662915,0 5px 4px #5b181344;
+  background:linear-gradient(#fff0b1 8%,#ffd177 89%);
+  font-size:15px;font-size:clamp(13px,5.2cqw,18px);font-weight:900;
+  text-shadow:0 1px #fff8e096;white-space:nowrap;
+}
+.bakery-key[aria-pressed=true]{
+  background:linear-gradient(#63d9b5,#188e7c 76%);color:#fff8dc;text-shadow:0 2px #075452;
+  border-color:#ffe69d;
+  box-shadow:inset 0 2px 1px #cbffdf,inset 0 -4px 1px #0f615b,0 3px #7d3f24,0 0 5px #ffe488;
+}
+.bakery-key:focus-visible{z-index:3}
+.bakery-key:active{transform:translateY(2px)}
+.bakery-testing{pointer-events:none}
+
+/* A transparent side panel shows the selector and the rods independently. */
+.bakery-cutaway{position:relative;margin:0 auto 6px}
+.bakery-cutaway svg{display:block;width:100%;overflow:hidden;border-radius:22px}
+.bakery-output{
+  position:absolute;top:19%;left:65.3%;width:24%;height:54%;display:flex;
+  justify-content:center;align-items:flex-end;font-size:58px;font-size:23cqw;
+}
+.bakery-output .treat{animation:bakery-emerge .32s .16s both}
+.bakery-fork,.bakery-manual,.bakery-rods{transition:transform .33s cubic-bezier(.25,.8,.34,1.3)}
+.bakery-manual{transform:translateY(-72px)}
+[data-mode=reset] .bakery-fork,[data-mode=reset] .bakery-manual,[data-mode=reset] .bakery-rods{transition:none}
+.bakery-back{opacity:0;transform-origin:97px 42px;transform:scaleY(0)}
+[data-mode=back] .bakery-back{opacity:1;transform:scaleY(1);transition:transform .3s .16s}
+[data-mode=auto] .bakery-fork{transform:translateY(11px)}
+[data-mode=hand] .bakery-fork{transform:translateX(-190px)}
+[data-mode=hand] .bakery-rods{transform:translateY(17px);transition-delay:.13s}
+[data-mode=hand] .bakery-manual{transform:translateY(34px)}
+.bakery-probe{border-radius:24px}
+.bakery-probe .treat{font-size:30px;margin-left:-2px}
+.bakery-probe:before{
+  content:"";width:10px;height:10px;flex:none;
+  background:radial-gradient(circle at 35% 30%,#fff7b3 3%,#ff8f3b 27%,#c34216 78%);
+  box-shadow:0 0 0 2px #8b4422,0 2px 0 2px #fff9ba;border-radius:50%;
+}
+.bakery-probe:has(.treat):before{display:none}
+
+/* The cut corner is the common registration mark across all four stencil sheets. */
+.bakery-compare,.bakery-columns,.bakery-serve{
+  background:linear-gradient(#43191b,#773123 68%,#a54c28);
+  border:2px solid #f5c56b;
+  border-radius:20px;
+  box-shadow:inset 0 3px 6px #350e13a8,0 2px 2px #821e1d;
+  display:flex;justify-content:space-evenly;align-items:flex-start;
+}
+.bakery-compare{padding:3% 0 4%}
+.bakery-compare>div{
+  width:43%;color:#fff2c4;font-size:15px;font-size:clamp(13px,5cqw,17px);text-shadow:0 2px #552016;
+}
+.bakery-mesh{
+  width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:7%;padding:8% 8% 11%;
+  border-radius:14%;position:relative;background:linear-gradient(155deg,#b1f3cf,#449b84 78%);
+  box-shadow:inset 0 2px 1px #e0ffe4,inset 0 -4px #166154,0 3px #4d1715;
+  clip-path:polygon(0 0,82% 0,100% 24%,100% 108%,0 108%);
+}
+.bakery-compare .bakery-mesh{margin-top:6%}
+.bakery-mesh:before{
+  position:absolute;content:"";top:0;right:0;width:21%;height:24%;
+  background:#216054;clip-path:polygon(0 0,100% 0,100% 100%);
+}
+.bakery-hole{
+  display:flex;align-items:center;justify-content:center;border-radius:50%;
+  aspect-ratio:1;color:#285b4d;text-shadow:none;z-index:1;
+  background:#8ad7b2;box-shadow:inset 0 -1px 2px #eeffde93;
+}
+.bakery-open{
+  color:#ffe393;background:#603824;
+  box-shadow:inset 0 3px 4px #381019,0 2px 0 #c4f4c2;
+}
+.bakery-preview .bakery-open{
+  color:#79411e;background:radial-gradient(#ffffe6,#fff29c 65%,#f5a744);
+  box-shadow:0 0 5px 1px #ffff9a,0 1px 1px #1f5c4a;
+}
+.bakery-preview .bakery-open.bakery-bump{
+  color:#0c5447;background:radial-gradient(circle at 40% 25%,#dcfeda,#88f1bb 45%,#20b49c);
+  box-shadow:0 3px 0 #156e5e,0 5px 5px #164033a8;
+  animation:bakery-emerge .27s both;
+}
+.bakery-preview .bakery-open.bakery-extra{
+  color:white;background:radial-gradient(circle at 30% 20%,#ff9473,#cc3424 70%);
+  box-shadow:0 0 0 2px #ffdf7c,0 3px #883b20;
+}
+.bakery-indented .bakery-mesh{transform:translateY(4px) scale(.95)}
+.bakery-mold{flex-direction:column;padding:3% 1.3% 1.5%;gap:5px;border-radius:15px}
+.bakery-mold .bakery-hole:not(.bakery-open){background:#b6d99c;box-shadow:none}
+
+/* Each cylinder spans four units. One press conserves the amount of dough. */
+.bakery-columns{padding:3% 1.3% 4%;position:relative;isolation:isolate}
+.bakery-columns:before{
+  position:absolute;z-index:-1;content:"";width:69%;height:11px;bottom:calc(19% + 28px);
+  border-radius:14px;border:3px solid #ffd97f;
+  background:linear-gradient(#ccffed,#4ccea8,#218977);box-shadow:0 3px 4px #361016;
+}
+.bakery-jet{
+  position:absolute;pointer-events:none;z-index:2;
+  bottom:calc(19% + 28px);width:14px;height:11px;border-radius:50%;margin-left:-7px;
+  background:radial-gradient(circle at 35% 30%,#fffdd0,#9ffcbe 54%,#27ac84 85%);
+  box-shadow:0 1px 3px #0e5053,0 0 6px #95ffcc;
+  opacity:0;animation:bakery-jet .48s both;
+}
+@keyframes bakery-jet{
+  0%{left:var(--from);opacity:0;transform:translateY(-20px)}
+  24%,76%{opacity:1;transform:translateY(0)}
+  100%{left:var(--to);opacity:0;transform:translateY(-20px)}
+}
+.bakery-cylinder{
+  position:relative;
+  width:31%;display:flex;align-items:center;flex-direction:column;cursor:pointer;touch-action:manipulation;
+  font-size:15px;font-size:clamp(13px,5.3cqw,18px);gap:5px;
+}
+.bakery-cylinder>b{line-height:1.4;text-shadow:0 1px #431025}
+.bakery-cylinder[data-preview]:before{
+  content:attr(data-preview);position:absolute;top:36%;padding:3px 10px;z-index:2;
+  border-radius:20px;background:#ffe3a0;color:#572619;box-shadow:0 3px #97451e;
+}
+.bakery-tube{
+  width:77%;border:3px solid #ffe6a1;
+  height:133px;height:clamp(115px,48cqw,162px);
+  border-radius:17px;position:relative;
+  background:linear-gradient(90deg,#4e6557,#0e4447 52%,#113641);
+  box-shadow:inset 0 5px 5px #08222c,0 3px #a36328,0 7px 7px #4b1d20;
+}
+.bakery-tube:after{
+  pointer-events:none;content:"";position:absolute;inset:0;border-radius:14px;
+  background:repeating-linear-gradient(0deg,#fff1bf70 0 1.5px,transparent 1.5px 25%),
+    linear-gradient(90deg,#8cc0c259 3%,#baf3ffa1 9%,#FFFFFF25 16%,transparent 31%,transparent 87%,#0e4d4f60);
+}
+.bakery-fluid{
+  position:absolute;bottom:0;left:0;width:100%;height:calc(var(--level)*25%);
+  background:linear-gradient(90deg,#2db28f,#7cdeb0 32%,#33bf90 72%,#188479);
+  box-shadow:inset 0 -4px 3px #18786b;
+  border-radius:10px 10px 14px 14px;
+  transition:height .36s cubic-bezier(.3,1,.5,1.14);
+}
+.bakery-fluid:before{
+  position:absolute;content:"";height:13px;width:100%;top:-3px;left:0;
+  border-radius:50%;background:radial-gradient(ellipse at 35% 20%,#d1ffcd,#5cdda8);
+  box-shadow:0 2px #29a88a;
+}
+.bakery-empty .bakery-fluid:before{display:none}
+.bakery-limit{
+  position:absolute;bottom:calc(var(--limit)*25% - 2px);left:-10%;width:120%;z-index:1;
+  border-top:3px dashed #ffd36e;filter:drop-shadow(0 1px 1px #6b2e16)
+}
+.bakery-limit:before,.bakery-limit:after{
+  position:absolute;top:-7px;content:"";width:11px;height:11px;background:#ffc864;
+  box-shadow:inset 0 2px #ffeaab,0 2px #9d5029;border-radius:50%;
+}
+.bakery-limit:before{left:-2px}.bakery-limit:after{right:-2px}
+.bakery-press{width:100%;margin-top:4px;gap:4px}
+.bakery-press b{
+  min-width:1.62em;line-height:1.7;border-radius:50%;color:#fff1b8;background:#146557;
+  text-shadow:0 1px #143831;box-shadow:inset 0 2px 2px #063c39,0 2px #ffffda;
+}
+.bakery-ok>b,.bakery-high>b,.bakery-low>b{font-size:0}
+.bakery-cylinder>b:before{font-size:15px;font-size:clamp(13px,5.3cqw,18px)}
+.bakery-ok>b:before{content:"吻合";color:#95ffbe}
+.bakery-low>b:before{content:"够不着";color:#ffe281}
+.bakery-high>b:before{content:"顶住了";color:#ffba96}
+
+/* The upper cells show the actual products, the tickets below define the queue. */
+.bakery-serve{padding:5% 1%;display:grid;grid-template-columns:repeat(4,1fr)}
+.bakery-serve>div{
+  position:relative;aspect-ratio:1/1.05;isolation:isolate;display:flex;align-items:center;justify-content:center;
+}
+.bakery-serve>div:after{
+  position:absolute;content:"";inset:auto 4% 0;height:27%;z-index:-1;
+  border-radius:50%;background:#e8b375;border:3px solid #fff6c6;
+  box-shadow:inset 0 2px 3px #824823ab,0 3px #e09360,0 6px 5px #390d16;
+}
+.bakery-serve .treat{font-size:54px;font-size:21cqw;animation:bakery-emerge .32s both}
+.bakery-count{display:flex;justify-content:space-around;align-items:center;position:relative;margin:3% 0}
+.bakery-count b{
+  z-index:1;color:#ffc777;min-width:1.5em;line-height:1.5em;background:#73261c;box-shadow:0 1px #facf70;
+  border-radius:50%;font-size:15px;
+}
+.bakery-count:before{
+  content:"";position:absolute;left:14%;right:14%;
+  height:4px;background:repeating-linear-gradient(90deg,#ffd679 0 6px,transparent 6px 11px);
+}
+.bakery-order{
+  touch-action:none;cursor:grab;flex-direction:column;padding:2.3% 0;gap:4px;
+  font-size:15px;font-size:clamp(12px,5.1cqw,17px);border-radius:14px;
+}
+.bakery-order .treat{font-size:45px;font-size:19cqw}
+.bakery-order b{background:#be361c;color:white;text-shadow:none;line-height:1.5;border-radius:20px;padding:0 12%}
+.bakery-order[data-temp="冷"] b{background:#14778b}
+.bakery-lift{z-index:3;opacity:.89;cursor:grabbing}
+.bakery-drop{outline:3px dashed #acffeb}
+.bakery-error{outline:3px solid #ffec5d;background:linear-gradient(#ff9566,#f26946);text-shadow:none;color:#fff}
+@keyframes bakery-emerge{
+  0%{opacity:.2;transform:translateY(8px) scale(.84,.42)}
+  68%{transform:translateY(-2px) scale(.96,1.1)}
+  100%{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .bakery-panel *,.bakery-panel *:before,.bakery-panel *:after{transition:none!important;animation:none!important}
+}

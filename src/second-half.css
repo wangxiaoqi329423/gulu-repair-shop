@@ -1,0 +1,76 @@
+.relic{display:inline-block;width:1em;height:1em;flex:none;background:var(--relics) 0 0/300% 300% no-repeat;pointer-events:none;filter:drop-shadow(0 2px 2px #5b2a1436)}
+.relic-1{background-position:50% 0}
+.relic-2{background-position:100% 0}
+.relic-3{background-position:0 50%}
+.relic-4{background-position:50% 50%}
+.relic-5{background-position:100% 50%}
+.relic-6{background-position:0 100%;clip-path:inset(0 0 0 0)}
+.relic-7{background-position:50% 100%;clip-path:inset(0 3% 0 0)}
+.relic-8{background-position:100% 100%}
+.figure .relic{animation:float 3s infinite ease-in-out}
+.list-action .relic{font-size:48px}
+#overlay.panda,#overlay.owl,#overlay.robot{background:linear-gradient(transparent 35%,#451d0ba3);backdrop-filter:none}
+.portrait.panda{background:var(--factory) 13.7% 55%/540% auto}
+.portrait.owl{background:var(--library) 8.6% 55%/545% auto}
+.portrait.robot{background:var(--atelier) 49.9% 24%/379% auto}
+.spot.robot-spot{width:24%;height:32%}
+.spot.winder,.spot.wax{width:11%;height:23%}
+.spot.conveyor{width:27%;height:17%}
+.spot.coil,.spot.dispatch{width:10%;height:19%}
+.spot.claw{width:18%;height:28%}
+.spot.books{width:20%;height:22%}
+.spot.open-book{width:36%;height:35%}
+.spot.desk-bell{width:10%;height:14%}
+.spot.peg,.spot.loan,.spot.binder{width:18%;height:13%}
+.spot.cogs,.spot.leaves{width:20%;height:18%}
+.spot.handbook{width:31%;height:19%}
+.tall .spot.robot-spot{width:43%;height:18%}
+.tall .robot-spot .pin{top:0;right:-14%}
+.tall .winder,.tall .wax{width:18%;height:12%}
+.tall .conveyor{width:37%;height:9%}
+.tall .coil,.tall .dispatch{width:14%;height:9%}
+.tall .claw{width:30%;height:14%}
+.tall .books{width:28%;height:10%}
+.tall .open-book{width:56%;height:22%}
+.tall .desk-bell{width:18%;height:9%}
+.tall .peg,.tall .loan,.tall .binder{width:26%;height:7%}
+.tall .cogs,.tall .leaves{width:25%;height:11%}
+.tall .handbook{width:40%;height:9%}
+.journal-open .journal-sheet{width:min(100%,435px)}
+.case-list{display:flex;flex-direction:column;gap:8px;margin:15px 0}
+.case-list .list-action{padding:6px 10px;margin:0}
+.case-list .progress{margin:0;font-size:15px}
+.case-list .progress div{padding:3px 8px}
+.case-list .progress em{width:24px;height:24px;font-size:13px}
+.case-list .future{margin:0;font-size:14px}
+.case-list .list-action small{font-size:13px;margin-top:1px}
+.case-list .list-action .relic,.case-list .list-action .item,.case-list .list-action .treat{font-size:42px}
+@media(max-height:720px){
+ .journal-open .journal-sheet{padding-block:16px 20px}
+ .case-list{margin:10px 0;gap:6px}
+ .case-list .list-action{padding-block:5px}
+ .case-list .future{font-size:13px}
+ .case-list .progress{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .case-list .progress div{padding:2px;gap:3px;font-size:13px}
+ .case-list .progress em{flex-shrink:0}
+}
+@media(max-height:540px) and (min-width:550px){
+ .journal-open .journal-sheet{width:min(100%,650px)}
+ .case-list{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;margin:0;gap:7px 10px}
+ .journal-open .case-list .list-action{min-height:48px;padding:3px 9px}
+ .journal-open .case-list .progress{display:none}
+ .case-list .future{align-self:center}
+ .case-list .list-action .relic,.case-list .list-action .item,.case-list .list-action .treat{font-size:36px}
+ .journal-sheet .list-action small{line-height:1.2}
+}
+/* Keep both columns and the trial controls in view on short landscape phones. */
+@media(min-width:550px) and (max-height:340px){
+ .bench .factory-panel,.bench .lib-panel,.bench .atelier{margin-block:0 5px;padding-block:8px}
+ .bench .lib-notes{padding-block:3px}
+ .bench .lib-note{padding-block:2px}
+ .bench .lib-timeboard{gap:4px;margin:10px 1px 1px}
+ .bench .lib-clock{min-height:45px}
+ .sheet.ending h2{font-size:22px}
+ .sheet.report{padding-block:9px}
+ .sheet.report>p{line-height:1.4}
+}

@@ -1,0 +1,43 @@
+import assert from 'node:assert/strict'
+
+export async function playLibrary({page,go,shot,touch,press,test,wrong}) {
+  await shot('40-library')
+  await go('repair')
+  await press('.lib-next',0,1,1,2)
+  await wrong(/阿翎.*二十分钟/)
+  await press('.lib-next',2,2)
+  assert.deepEqual(await page.locator('.lib-clock strong').allTextContents(),['8:50','9:00','9:10'])
+  await shot('41-library-clocks')
+  await test(true)
+  await go('next')
+
+  await go('repair')
+  await press('.lib-book',0,1)
+  await wrong(/挨在一起/)
+  await press('.lib-book',1,2)
+  assert.deepEqual(await page.locator('.lib-book b').allTextContents(),['红书','蓝书','绿书'])
+  await shot('42-library-books')
+  await test(true)
+  await go('next')
+
+  await go('repair')
+  await press('.lib-hole',0,2,5,6,7)
+  await wrong(/只有一张/)
+  assert.equal(await page.locator('.lib-spot.lib-wrong').count(),2)
+  await shot('43-library-ink')
+  await press('.lib-hole',5,4)
+  await test(true)
+  await go('next')
+
+  await go('repair')
+  await press('.lib-tab',0,1)
+  await wrong(/钥匙带压着小鸭带/)
+  await touch(page.locator('.lib-tab').first())
+  assert.equal(await page.locator('.lib-tab[aria-pressed=true]').count(),0)
+  await press('.lib-tab',1,0,3,2)
+  await shot('44-library-ribbons')
+  await test(true)
+  assert.match(await page.locator('#overlay.success').innerText(),/先对照原样/)
+  await go('next')
+  await page.locator('#overlay.receipt').waitFor()
+}

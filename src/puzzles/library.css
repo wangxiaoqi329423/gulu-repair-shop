@@ -1,0 +1,187 @@
+.lib-panel{
+ --ink:#65331b;
+ --paper:radial-gradient(ellipse at 40% 5%,#fffbea,#fff0c8 70%,#ffd587);
+ --lift:inset 0 2px 1px #fffce4,inset 0 -3px 2px #f2b057,0 3px #9f5122,0 5px 4px #40192766;
+ container-type:inline-size;
+ position:relative;isolation:isolate;
+ margin:5px auto 8px;padding:10px;
+ font-size:15px;font-weight:800;line-height:1.3;text-align:center;
+ color:#fff1cb;
+ background:radial-gradient(ellipse at 54% 76%,#b15f48,#8a443d 60%,#693138);
+ border-radius:24px;border:3px solid #ffce71;
+ box-shadow:inset 0 3px 6px #43172d,inset 0 -2px 2px #e8804f,0 2px #b8712a,0 5px #854020,0 8px 4px #68352240;
+}
+.lib-panel::after{
+ content:"";position:absolute;pointer-events:none;inset:0;border-radius:inherit;
+ opacity:.26;z-index:4;mix-blend-mode:overlay;
+ background-image:url("data:image/svg+xml,%3Csvg width='110' height='110' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.54' numOctaves='3' type='fractalNoise' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='110' height='110' filter='url(%23n)' opacity='.64'/%3E%3C/svg%3E");
+}
+.lib-panel button{position:relative;touch-action:manipulation}
+.lib-panel button:focus-visible{outline:3px solid #41eced;z-index:3}
+.lib-notes{
+ background:var(--paper);color:var(--ink);padding:6px 5px;border-radius:13px;
+ box-shadow:inset 0 2px 1px #fff,0 2px #dfa056,0 4px #ffdf99,0 6px 4px #47133994;
+}
+.lib-note{
+ display:flex;align-items:center;padding:3px 2px;gap:.38em;
+ font-size:13px;font-size:clamp(12.5px,5.1cqw,16px);
+ line-height:1.35;text-align:left;border-radius:5px;
+}
+.lib-note+.lib-note{border-top:1px dashed #a85e284f}
+.lib-note b{
+ flex:none;padding:.09em .35em;color:white;
+ background:linear-gradient(#329c92,#12625d);box-shadow:0 1px 1px #814222;text-shadow:0 1px #12413f;border-radius:7px;
+}
+.lib-note:nth-child(2) b{background:linear-gradient(#e26b37,#b64127)}
+.lib-note:nth-child(3) b{background:linear-gradient(#9474ad,#74558d)}
+.lib-timeboard{display:grid;gap:6px;margin:13px 1px 3px}
+.lib-clock{
+ display:grid;grid-template-columns:1fr 44px 1.35fr 44px;gap:3px;
+ place-items:center;min-height:48px;padding:0 2%;border-radius:16px;
+ background:linear-gradient(#f9c47b,#c66e36);
+ box-shadow:inset 0 2px #ffda96,inset 0 -3px #aa5527,0 3px 3px #42151e6b;
+}
+.lib-clock b{
+ font-size:15px;font-size:clamp(14px,5.8cqw,19px);
+ color:var(--ink);white-space:nowrap;text-shadow:0 1px #fff4b0ac;
+}
+.lib-clock strong{
+ width:100%;padding:.2em 0;font-size:18px;font-size:clamp(16px,6.8cqw,22px);
+ letter-spacing:.025em;font-variant-numeric:tabular-nums;color:#fff3cf;text-shadow:0 2px #3d1634;
+ background:linear-gradient(#253943,#335b5e 49%,#2b494d 50%,#234149);
+ border-radius:10px;box-shadow:inset 0 3px 4px #081f34b0,0 1px 1px #ffdc93;
+}
+.lib-clock button{width:44px;height:44px}
+.lib-clock button::before{
+ content:"";width:80%;aspect-ratio:1;border-radius:50%;background:var(--paper);
+ box-shadow:var(--lift);margin-bottom:3px;
+}
+.lib-clock button::after{
+ content:"";position:absolute;width:9px;height:9px;border:solid #7a4526;border-width:0 4px 4px 0;
+ transform:translate(2px,-2px) rotate(135deg);border-radius:3px;
+}
+.lib-clock .lib-next::after{transform:translate(-2px,-2px) rotate(-45deg)}
+.lib-clock button:disabled::after{opacity:.4}
+.lib-open .lib-clock:last-child strong,.lib-open .lib-book:last-child b{
+ background:#11766b;color:#fffdda;box-shadow:0 0 0 2px #ffec6d,0 0 16px #fff8a4;
+}
+.lib-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0 7px;gap:3%}
+.lib-book{
+ flex-direction:column;color:var(--ink);padding:5px 0 7px;gap:3px;border-radius:14px;
+ box-shadow:var(--lift);background:var(--paper);font-size:14px;font-size:clamp(14px,5.7cqw,18px);
+}
+.lib-card{
+ display:grid;justify-items:center;width:89%;border-bottom:2px dashed #dfa15d;line-height:1.3;
+ font-size:.96em;padding-bottom:4px;color:#8e5836;font-variant-numeric:tabular-nums;
+}
+.lib-card strong{color:var(--ink);font-size:1.14em}
+.lib-card .relic{position:absolute;top:-.25em;right:-.2em;font-size:1.7em;transform:rotate(15deg)}
+.lib-volume{display:grid;place-items:center}
+.lib-volume .relic{font-size:68px;font-size:clamp(54px,26cqw,88px)}
+.lib-book b{color:white;padding:.16em .68em;border-radius:2em;background:linear-gradient(#a65d31,#82421f);box-shadow:inset 0 2px #633015}
+.lib-book[aria-pressed=true]{outline:3px solid #fbf867;background:#b8edce;transform:translateY(-4px)}
+.lib-book[aria-pressed=true] .lib-volume{animation:lib-pop .28s ease-in-out}
+
+/* Both impressions and the wooden plate face the reader. */
+.lib-proof{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3%;margin:0 0 12px}
+.lib-proof>div{
+ background:var(--paper);color:var(--ink);padding:4px;border-radius:10px;display:grid;
+ justify-items:center;grid-template-rows:auto 1fr;box-shadow:0 2px #cc884a,0 4px 2px #4720236b;
+ font-size:14px;font-size:clamp(13px,5.3cqw,16px);
+}
+.lib-proof b{line-height:1.5}
+.lib-proof>div>div{display:grid;grid-template-rows:repeat(3,1fr);width:100%;max-width:90px}
+.lib-original .lib-note{
+ color:#644323;padding:0;white-space:nowrap;justify-content:center;
+ font-size:12px;font-size:clamp(12px,4.83cqw,15px);
+}
+.lib-print>div{grid-template-columns:repeat(3,1fr);aspect-ratio:1;background:#f5d796;border-radius:7px}
+.lib-spot{display:grid;place-items:center;border:.5px solid #b7835059;border-radius:4px}
+.lib-spot[data-ink="1"]::before{
+ content:"";width:60%;aspect-ratio:1;border-radius:56% 47% 56% 50%;
+ background:radial-gradient(ellipse at 25% 12%,#545256,#272637 75%);
+ box-shadow:inset 0 2px 1px #151327,0 1px #fff;
+}
+.lib-station{
+ display:grid;grid-template-columns:1fr min(65%,181px) 1fr;
+ place-items:stretch;align-items:center;margin-bottom:4px;
+}
+.lib-brass{display:grid;place-items:center;gap:2px;font-size:14px;text-shadow:0 2px #703324}
+.lib-brass .relic{font-size:39px;font-size:min(16cqw,54px)}
+.lib-punch{
+ width:100%;aspect-ratio:1;padding:5px;display:grid;grid-template:repeat(3,1fr) / repeat(3,1fr);
+ position:relative;border-radius:19px;
+ background:repeating-linear-gradient(174deg,#ae592700 0 4px,#ae592720 4px 6px),linear-gradient(#ffd187,#d48640);
+ box-shadow:inset 0 2px 2px #fff5bd,inset 0 -3px 2px #b96530,0 3px #7b3d21,0 6px 5px #421a23a6;
+}
+.lib-hole{border-radius:19%}
+.lib-hole::before{
+ content:"";width:80%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(ellipse at 42% 20%,#fff4bb,#ffcf75 58%,#e7953d);
+ box-shadow:inset 0 2px 1px #fffde5,inset 0 -3px 2px #cf743b,0 2px #985324,0 4px 2px #8f512a7a;
+}
+.lib-hole[aria-pressed=true]::before{
+ background:radial-gradient(ellipse at 43% 60%,#313046,#1d1a2b);
+ box-shadow:inset 0 5px 0 #743c2b,inset 0 8px 3px #321827,0 2px #ffdc87;
+ animation:lib-pop .2s ease;
+}
+.lib-counts{display:grid;height:100%;padding:5px 0 5px 4px;grid-template-rows:repeat(3,1fr);place-items:center}
+.lib-counts b{
+ font-size:13px;color:#ffefc5;border-radius:13px;background:#572f34;
+ box-shadow:inset 0 2px 1px #421520,0 1px #d98165;width:100%;padding:4px 0;max-width:58px;white-space:nowrap;
+}
+.lib-counts b.lib-match{background:#00635f;box-shadow:inset 0 2px 2px #22474a}
+
+/* Slip the four stitched bands out of the binding in the chosen order. */
+.lib-fold{
+ display:grid;grid-template-columns:1fr 1fr;align-items:center;background:var(--paper);color:var(--ink);
+ font-size:16px;font-size:clamp(15px,6.4cqw,20px);line-height:2.6;border-radius:12px;
+ box-shadow:0 2px #dda65e,0 4px #ffe6a0,0 6px 3px #613022;overflow:hidden;
+}
+.lib-fold span{position:relative;align-self:stretch;perspective:300px;perspective-origin:left center;color:#106f62;border-left:1px dashed #ca864a}
+.lib-fold span::after{
+ content:"装订缝";position:absolute;inset:0;text-align:center;
+ background:repeating-linear-gradient(90deg,transparent 0 10%,#8a472810 10% 11%),linear-gradient(90deg,#87422a,#d49459 14%,#f6c374 28%,#e6a65a 96%,#b46637);
+ color:#78391c;text-shadow:0 1px #ffde8f;box-shadow:inset 0 2px 3px #ffdf93;
+ transform-origin:left center;transition:transform .48s ease;
+}
+.lib-open .lib-fold span::after{transform:rotateY(-90deg)}
+.lib-binding{
+ position:relative;height:206px;height:clamp(196px,82cqw,234px);
+ margin:14px 0 2px;border-radius:16px;
+ background:repeating-linear-gradient(0deg,transparent 0 10px,#cea26853 10px 11px),var(--paper);
+ box-shadow:inset -15px 0 16px #ac5d29b8,0 3px #ffce77,0 6px 3px #48132177;
+}
+.lib-binding::after{
+ content:"";position:absolute;right:0;width:4.7%;height:100%;top:0;
+ background:linear-gradient(90deg,#7f4527,#ffb666 55%,#ce7037);box-shadow:-4px 0 4px #84451c92;border-radius:2px 9px 9px 2px;
+}
+.lib-straps{position:absolute;top:0;left:19%;height:100%;width:79%;overflow:hidden}
+.lib-strap{transition:transform .24s ease-in}
+.lib-strap.lib-pulled{transform:translateX(-110%)}
+.lib-strap.lib-tug{animation:lib-tug .3s ease-out}
+.lib-tint-0{--band:#f37d48;--band-edge:#b23b29}
+.lib-tint-1{--band:#34b6a5;--band-edge:#116665}
+.lib-tint-2{--band:#a784d3;--band-edge:#74488b}
+.lib-tint-3{--band:#ffbc40;--band-edge:#ca6a1c}
+.lib-tabs{position:absolute;inset:0 auto 0 0;display:grid;width:23%;grid-template-rows:repeat(4,1fr)}
+.lib-tab{
+ border-radius:18px 13px 13px 18px;margin:1px 0 3px;
+ background:radial-gradient(ellipse at 30% 0,#fff4a858,var(--band) 72%),var(--band);
+ box-shadow:inset 0 2px 1px #fffcd5,inset 0 -3px 2px var(--band-edge),0 3px #773221,0 5px 3px #55251a50;
+}
+.lib-tab .relic{font-size:37px;font-size:clamp(34px,15cqw,46px)}
+.lib-tab em:not(:empty){
+ display:grid;place-items:center;font-style:normal;font-size:15px;font-weight:900;
+ position:absolute;top:-3px;right:-12px;width:1.6em;height:1.6em;color:#703d21;
+ background:var(--paper);border-radius:50%;box-shadow:0 2px #7a3c22,0 0 0 1px #ae4f22;animation:lib-pop .25s;
+}
+.lib-panel .lib-lit{outline:3px solid #fdeb44;background-color:#fff3a1;box-shadow:0 0 10px #ffce38}
+.lib-panel .lib-wrong{outline:3px solid #fc5229;z-index:2;animation:lib-tug .25s}
+.lib-panel .lib-note.lib-wrong{background:#ffd3ab}
+.lib-tab.lib-good{outline:3px solid #e3ff82}
+@keyframes lib-pop{0%{transform:scale(.66)}74%{transform:scale(1.08)}100%{transform:scale(1)}}
+@keyframes lib-tug{35%,78%{transform:translateX(-4px)}55%{transform:translateX(2px)}}
+@media(prefers-reduced-motion:reduce){
+ .lib-panel *,.lib-panel *::before,.lib-panel *::after{animation:none!important;transition:none!important}
+}

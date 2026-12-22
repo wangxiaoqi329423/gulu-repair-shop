@@ -1,0 +1,310 @@
+.atelier {
+  container-type:inline-size;
+  isolation:isolate;
+  position:relative;
+  margin:2px auto 8px;
+  padding:3.7%;
+  font-size:15px;
+  font-weight:800;
+  color:#fff3ca;
+  border:3px solid #f9bd6c;
+  border-radius:27px;
+  background:radial-gradient(ellipse at 32% 0%,#64ad96,#378579 48%,#1a5a59);
+  box-shadow:inset 0 0 0 2px #874b29,inset 0 5px 8px #152d30c7,inset 0 -4px 1px #a3c8926b,
+    0 2px 0 #d07b39,0 5px 0 #88431f,0 7px 6px #71371748;
+  --paper:radial-gradient(ellipse at 48% 8%,#fffef0,#ffe5ab 80%,#f5be69);
+  --ink:#683a20;
+  --pop:inset 0 2px 1px #fffde5,inset 0 -3px 2px #efb665,0 3px 0 #ae622d,0 5px 4px #14201969;
+}
+.atelier::after {
+  content:'';
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg width='106' height='106' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='m'%3E%3CfeTurbulence baseFrequency='.54' numOctaves='3' type='fractalNoise' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='106' height='106' filter='url(%23m)' opacity='.27'/%3E%3C/svg%3E");
+  mix-blend-mode:overlay;
+  z-index:4;
+}
+.atelier button {font-size:clamp(14px,5cqw,18px);color:var(--ink)}
+.atelier .at-grab {opacity:.72}
+.atelier .at-over,.atelier .at-hit,.atelier .at-leaf[aria-pressed=true] {
+  position:relative;
+  z-index:1;
+  outline:3px solid #fff98a;
+  outline-offset:1px;
+  filter:brightness(1.1);
+}
+.atelier .at-ok {outline:3px solid #93ffd4}
+.atelier .at-bad {outline:3px solid #ff8c68;outline-offset:1px;animation:at-wiggle .31s ease-out}
+.atelier button:focus-visible {outline-color:#fffa92}
+@keyframes at-wiggle {25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
+
+/* The four leaves share a continuous line of punched, colour-coded eyelets. */
+.atelier-0 {background:radial-gradient(ellipse at 48% 30%,#aa5b3b,#90452e 68%,#6e3329)}
+.at-edges,.at-edges>span,.at-edges>b,.at-memo,.at-direction,.at-assistant,.at-stamps {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:5px;
+}
+.at-edges {
+  justify-content:space-between;
+  font-size:clamp(13px,5cqw,17px);
+  padding:0 2px 5px;
+  text-shadow:0 2px #7d2918;
+}
+.at-edges .relic {font-size:clamp(33px,12cqw,44px);transform:rotate(-12deg)}
+.at-hole {
+  display:block;
+  flex:none;
+  width:clamp(21px,8cqw,31px);
+  aspect-ratio:1;
+  filter:drop-shadow(0 1px .45px #fffbd4);
+}
+.at-edges .at-hole {width:1.36em}
+.at-hole-0 {fill:#44cfc2;stroke:#116960}
+.at-hole-1 {fill:#ffb42f;stroke:#a05b17}
+.at-hole-2 {fill:#f47964;stroke:#a4362c}
+.at-hole-3 {fill:#9cb8fb;stroke:#3f4e9a}
+.at-leaves {display:grid;gap:9px;padding-bottom:4px}
+button.at-leaf {
+  position:relative;
+  justify-content:space-between;
+  min-height:clamp(44px,17cqw,66px);
+  background:var(--paper);
+  border-radius:12px 16px 15px 12px;
+  box-shadow:var(--pop);
+  padding:0 5%;
+  touch-action:none;
+}
+.at-leaf::before {
+  content:'';
+  position:absolute;
+  inset:4px;
+  pointer-events:none;
+  border:1.5px dashed #d2874559;
+  border-radius:9px 13px 12px 9px;
+}
+.at-leaf[aria-pressed=true]{background:linear-gradient(#e0ffe6,#92e4be);transform:rotate(-1deg)}
+.at-memo {gap:clamp(5px,3cqw,14px);font-size:clamp(15px,6cqw,20px)}
+.at-memo :is(.relic,.treat,.item) {font-size:clamp(38px,16cqw,59px);transform:rotate(-6deg)}
+
+/* Three gold wheels share the same fixed top detent. */
+.at-assistant {gap:8px;padding-right:4%;margin-bottom:2px}
+.at-assistant .relic {font-size:clamp(58px,23cqw,86px);transform:rotate(-7deg)}
+.at-assistant span[role=status] {
+  position:relative;
+  padding:.54em .75em;
+  border-radius:16px;
+  color:var(--ink);
+  background:var(--paper);
+  font-size:clamp(13px,5.1cqw,18px);
+  box-shadow:var(--pop);
+}
+.at-assistant span[role=status]::before {
+  content:'';
+  position:absolute;
+  left:-8px;
+  bottom:27%;
+  border-right:11px solid #ffe8b1;
+  border-block:7px solid transparent;
+  rotate:-12deg;
+}
+.at-train {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  padding:5px 2% 7px;
+  margin:0 -1.6%;
+  border-radius:23px;
+  background:linear-gradient(#164b4b,#256760);
+  box-shadow:inset 0 4px 6px #102931a8,0 2px 1px #a7dcba73;
+}
+.at-wheel {position:relative;min-width:0;flex-direction:column;gap:0;border-radius:17px;padding:17px 0 7px}
+.at-wheel::before {
+  content:'';
+  position:absolute;
+  top:2px;
+  width:15px;
+  height:15px;
+  border-radius:58% 58% 9px 58%;
+  transform:rotate(45deg);
+  background:radial-gradient(circle at 30% 40%,#fffbd3,#ffb52c 44%,#b76211 80%);
+  box-shadow:1px 2px 0 #8f4517,3px 3px 4px #031f2f99;
+}
+.at-cog {position:relative;display:block;width:100%;aspect-ratio:1;transition:transform .34s cubic-bezier(.22,1.25,.37,1)}
+.at-cog .item {position:absolute;width:120%;height:120%;inset:-10%;filter:drop-shadow(0 4px 2px #0d252481)}
+.at-cog i {
+  position:absolute;
+  width:15%;
+  height:42%;
+  border-radius:80% 80% 35% 35%;
+  left:42.5%;
+  top:9%;
+  background:linear-gradient(90deg,#ffcba4,#ff6246 32%,#c7331c 88%);
+  box-shadow:0 1px 0 2px #823514,0 3px 3px #642812b9;
+}
+.at-cog::after {
+  content:'';
+  position:absolute;
+  width:32%;
+  height:32%;
+  inset:34%;
+  border-radius:50%;
+  background:radial-gradient(circle at 31% 28%,white 3%,#98efc8 18%,#47bfab 39%,#157c7b 79%);
+  box-shadow:inset 0 -3px 3px #185956,0 2px 1px 2px #844816;
+}
+.at-wheel strong {
+  margin-top:3px;
+  padding:4px .52em;
+  background:var(--paper);
+  border-radius:12px;
+  box-shadow:var(--pop);
+}
+.at-wheel strong span {color:#a84721}
+.at-wheel.at-ready strong {background:linear-gradient(#e7ffb6,#8ee7ae);box-shadow:inset 0 2px 1px #fff,0 3px #32756a}
+.at-wheel.at-ready strong span {color:#117461}
+.at-direction {gap:5%;margin:8px 0 0;font-size:clamp(13px,5cqw,17px)}
+.at-direction .relic {font-size:clamp(32px,13cqw,43px);transform:rotate(14deg)}
+
+/* A raised mint stud and an empty indentation are distinguishable without colour. */
+.at-list {display:grid;gap:6px}
+.at-comparison {
+  display:grid;
+  grid-template-columns:9% 1fr 1fr 23%;
+  gap:2%;
+  align-items:center;
+  font-size:clamp(14px,5.5cqw,18px);
+}
+.at-comparison strong {font-size:1.04em;text-shadow:0 2px #28534b}
+.at-legend {padding-bottom:1px}
+.at-print {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  border-radius:12px;
+  background:linear-gradient(#ffeab8,#e2a461);
+  padding:6px 4%;
+  box-shadow:inset 0 2px 1px #fff4d2,0 3px #804925,0 5px 3px #1440409c;
+}
+.at-print i {
+  display:grid;
+  place-items:center;
+  width:21%;
+  aspect-ratio:1;
+  font-style:normal;
+  font-size:clamp(12px,5cqw,17px);
+  line-height:1;
+  border-radius:50%;
+  background:#d09056;
+  box-shadow:inset 0 2px 2px #965128,0 1px #fffae4;
+}
+.at-print i[data-stud="1"] {
+  border-radius:44%;
+  transform:translateY(-2px);
+  background:radial-gradient(circle at 35% 25%,#d7ffdc,#4dc8af 35%,#158374 74%);
+  box-shadow:0 3px #0c5f57,1px 4px 2px #7033178a,inset 0 -1px 2px #08594c;
+}
+.at-print i[data-stud="-1"] {background:#824d31;color:white;box-shadow:none}
+button.at-mark {
+  height:clamp(44px,15cqw,59px);
+  border-radius:14px;
+  box-shadow:var(--pop);
+  background:var(--paper);
+  font-size:clamp(14px,5.5cqw,19px);
+}
+.at-mark[data-mark="1"] {background:linear-gradient(#daffd0,#71d8af);color:#0d554d;box-shadow:inset 0 2px 2px #feffde,0 3px #20755d}
+.at-mark[data-mark="2"] {background:linear-gradient(#ffcb96,#ff8a57);color:#762c1c;box-shadow:inset 0 2px 2px #fff6cc,0 3px #b04224}
+.at-mark[data-mark="3"] {background:linear-gradient(#e2e3ff,#afbeff);color:#393873;box-shadow:inset 0 2px 2px white,0 3px #604199}
+.at-stamps {margin-top:7px;font-size:clamp(12px,4.9cqw,17px)}
+.at-stamps .item {font-size:clamp(31px,12cqw,42px);transform:rotate(-20deg)}
+.at-stamps .at-print {padding:4px;width:1.69em;border-radius:7px}
+.at-stamps .at-print i {width:100%}
+
+/* A hinged sheet rotates about the spine. The clip follows it from right to left. */
+.at-reader {display:flex;align-items:center;gap:3%;padding-top:6px;margin-bottom:5px}
+.at-reader .relic-8 {font-size:clamp(62px,26cqw,98px);transform:rotate(-5deg)}
+.at-book {
+  display:flex;
+  position:relative;
+  flex:1;
+  perspective:480px;
+  height:clamp(57px,22cqw,86px);
+  background:#b75438;
+  border-radius:14px;
+  box-shadow:0 4px #823520,0 7px 5px #10232185;
+  font-size:clamp(13px,5.1cqw,18px);
+}
+.at-book>div {
+  display:grid;
+  place-items:center;
+  position:absolute;
+  width:48%;
+  top:3%;
+  height:88%;
+  color:var(--ink);
+  border-radius:5px 12px 10px 1px;
+  background:linear-gradient(90deg,#d99c60,#ffedc5 10%,#fff9dc);
+  box-shadow:0 2px #e0a364,0 4px #ffe4a4;
+}
+.at-book .at-left {left:2%;border-radius:12px 5px 1px 10px;background:linear-gradient(90deg,#fff9dc,#ffe7b5 90%,#cc8b51)}
+.at-book .at-right {left:50%;color:#0f7668}
+.at-right b {filter:blur(4px);transition:filter .22s}
+.atelier[data-phase=open] .at-right b {filter:none}
+.at-book .at-paper {
+  left:50%;
+  transform-origin:left center;
+  transition:transform .32s ease-in-out;
+  background:repeating-linear-gradient(transparent 0 20%,#ca823639 21% 23%) #fff1c6;
+}
+.at-paper b {font-size:1.5em;backface-visibility:hidden}
+.at-book .relic-6 {
+  font-size:clamp(46px,17cqw,61px);
+  position:absolute;
+  top:-38%;
+  left:86%;
+  transform:translateX(-50%) rotate(23deg);
+  transition:left .3s ease,top .28s ease,transform .24s ease;
+}
+.atelier[data-phase=grip] .relic-6 {top:-24%;transform:translateX(-50%) rotate(10deg)}
+.atelier[data-phase=flip] .at-paper {transform:rotateY(-84deg)}
+.atelier[data-phase=flip] .relic-6 {left:53%;top:-39%;transform:translateX(-50%) rotate(-4deg)}
+.atelier[data-phase=land] .at-paper,.atelier[data-phase=open] .at-paper {transform:rotateY(-180deg)}
+.atelier[data-phase=land] .relic-6 {left:14%;top:-24%;transform:translateX(-50%) rotate(-16deg)}
+.atelier[data-phase=open] .relic-6 {left:11%;top:-50%;transform:translateX(-50%) rotate(-26deg)}
+.atelier[data-phase=open] .relic-8 {animation:at-joy .46s ease-out}
+@keyframes at-joy {45%{transform:translateY(-8px) rotate(5deg)}}
+.at-bell {font-size:clamp(14px,5.5cqw,19px);margin:5px auto 6px;color:#fff5be;text-shadow:0 2px #1d574a}
+.at-rail {display:flex;align-items:center;gap:5px;margin-top:4px;border-radius:14px}
+.at-rail b {font-size:clamp(13px,5.1cqw,17px);width:1.1em;line-height:1.18}
+.at-rail>div {
+  flex:1;
+  display:grid;
+  grid-template-columns:repeat(6,1fr);
+  background:linear-gradient(#975331,#743723);
+  border-radius:15px;
+  box-shadow:inset 0 3px 3px #4d271c,0 2px 1px #9cddba8c;
+}
+button.at-notch {
+  height:clamp(45px,16cqw,58px);
+  color:#ffe9b7;
+  touch-action:none;
+  border-radius:13px;
+  font-size:clamp(16px,6cqw,21px);
+  text-shadow:0 1px #733c1a;
+  position:relative;
+}
+button.at-notch[aria-pressed=true] {
+  z-index:1;
+  color:var(--ink);
+  background:var(--paper);
+  box-shadow:var(--pop);
+  text-shadow:none;
+  transform:translateY(-2px);
+}
+.at-notch[aria-pressed=true]::before {content:'';position:absolute;width:29%;height:4px;border-radius:5px;top:10%;background:#d8954b}
+button.at-notch.at-span {box-shadow:inset 0 0 0 2px #ffdb7f;background:#bf7745}
+.at-notch.at-now::after {content:'';position:absolute;inset:2px;border-radius:11px;box-shadow:0 0 0 3px #73ffdb,0 0 10px #62ffdc}
+@media(prefers-reduced-motion:reduce){
+  .atelier * {animation:none!important;transition:none!important}
+}
